@@ -28,8 +28,6 @@ the `Dockerfile`, or dependency manifests.
 
 **When:** All of the following hold for the merge request:
 
-- **CI is green.** The pipeline for the latest commit has completed
-  successfully, with no failing, running, or pending required jobs.
 - **Tests cover the change if needed.** New or changed endpoint behavior has a
   matching case under `test/`. Changes that genuinely need no tests, such as
   comments or log text, may omit them.
@@ -46,6 +44,9 @@ the `Dockerfile`, or dependency manifests.
   breaks their pipelines.
 - **No regression or change to existing behavior.** New behavior may be added
   freely, but the observable behavior of existing endpoints must stay as it is.
+
+CI is enforced by the shared check rule `required-ci-jobs-passed` and by merge
+checks.
 
 **Action:** Approve the merge request automatically and add the label
 `auto-approved`.
