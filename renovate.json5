@@ -21,5 +21,10 @@
       matchUpdateTypes: ["minor", "patch", "pin"],
       groupName: "dev dependencies",
     },
+    {
+      description: "Lock file maintenance has no release timestamp, so a minimum release age keeps it pending forever",
+      matchUpdateTypes: ["lockFileMaintenance"],
+      minimumReleaseAge: null,
+    },
   ],
 }
