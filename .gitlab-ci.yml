@@ -17,6 +17,7 @@ stages:
   - check
   - test
   - build
+  - verify
 
 eslint:
   # ESLint 10 needs a newer Node.js than the default CI image
@@ -49,3 +50,21 @@ semgrep-sast:
     SAST_EXCLUDED_PATHS: '$DEFAULT_SAST_EXCLUDED_PATHS,test/'
     GIT_STRATEGY: clone
     KUBERNETES_MEMORY_LIMIT: 8Gi
+
+# Runs the image that build_image_on_commit just built and pushed, so a base image
+# update (for example a new Node.js major) is proven to start before it is merged.
+image-smoke-test:
+  stage: verify
+  needs: [build_image_on_commit]
+  image: ${CONTAINER_REGISTRY}/deepl/${HARBOR_REGISTRY_PROJECT}/${CI_PROJECT_NAME}:${CI_COMMIT_SHA}
+  variables:
+    GIT_STRATEGY: none
+  cache: []
+  script:
+    - node --version
+    - cd /app
+    - npm start > /tmp/server.log 2>&1 &
+    - for i in $(seq 1 30); do wget -q -O /dev/null http://localhost:3000/healthz && break || sleep 1; done
+    - node test/smoke_test.js
+  after_script:
+    - cat /tmp/server.log
