@@ -28,7 +28,7 @@
     "@stylistic/eslint-plugin": "5.10.0",
     "eslint": "10.17.0",
     "globals": "17.15.1",
-    "jest": "30.3.0"
+    "jest": "30.5.2"
   },
   "engines": {
     "node": ">=18"
