@@ -18,6 +18,10 @@ stages:
   - test
   - build
 
+eslint:
+  # ESLint 10 needs a newer Node.js than the default CI image
+  image: node:lts
+
 unit-test:
   stage: test
   image: node:lts

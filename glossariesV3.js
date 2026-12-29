@@ -179,7 +179,6 @@ function getGlossaryInfo(glossaryId, authKey) {
 
 function getGlossaryInfoList(authKey) {
   const result = [];
-  // eslint-disable-next-line no-restricted-syntax
   for (const [, glossary] of glossaries.entries()) {
     if (glossary.authKey === authKey) {
       result.push(extractGlossaryInfo(glossary));

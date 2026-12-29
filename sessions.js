@@ -35,7 +35,6 @@ function createSession(headers, socket) {
     allow_extra_body: 'mock-server-session-allow-extra-body',
   };
 
-  // eslint-disable-next-line guard-for-in,no-restricted-syntax
   for (const varName in vars) {
     const headerName = vars[varName];
     if (headers[headerName] !== undefined) {

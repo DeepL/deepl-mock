@@ -137,7 +137,6 @@ function getDocument(documentId, documentKey, authKey, session) {
 }
 
 async function translateDocument(document, session) {
-  /* eslint-disable no-param-reassign */
   // Note: this function may modify the document and session arguments
   //   session failed document will be checked and decremented if active.
   //   document will be modified with the translation result.
@@ -163,7 +162,6 @@ async function translateDocument(document, session) {
   }
   console.debug(`Removing input document ${pathIn}`);
   deleteFile(pathIn);
-  /* eslint-enable no-param-reassign */
 }
 
 function removeDocument(document) {

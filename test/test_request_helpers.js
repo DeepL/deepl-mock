@@ -356,7 +356,7 @@ async function testLastRequestBypasses5xx() {
 // so this test is independent of the live DeepL OpenAPI spec content.
 // ---------------------------------------------------------------------------
 async function testValidateRequestsCatchesBadBody() {
-  const fs = require('fs'); // eslint-disable-line global-require
+  const fs = require('fs');
   const port = PORT_BASE + 5;
   const specFile = path.resolve(__dirname, 'tmp_request_validation_spec.json');
 
@@ -430,7 +430,7 @@ async function testValidateRequestsCatchesBadBody() {
 //         when the session is created with the escape-hatch header.
 // ---------------------------------------------------------------------------
 async function testAllowExtraBodyEscapesValidation() {
-  const fs = require('fs'); // eslint-disable-line global-require
+  const fs = require('fs');
   const port = PORT_BASE + 6;
   const specFile = path.resolve(__dirname, 'tmp_allow_extra_body_spec.json');
 
@@ -532,7 +532,7 @@ async function testWithoutEnvVarNoRequestValidation() {
 //         the response is still validated against the spec.
 // ---------------------------------------------------------------------------
 async function testAllowExtraBodyDoesNotBypassResponseValidation() {
-  const fs = require('fs'); // eslint-disable-line global-require
+  const fs = require('fs');
   const port = PORT_BASE + 10;
   const specFile = path.resolve(__dirname, 'tmp_combined_validation_spec.json');
 
@@ -641,9 +641,7 @@ async function test5xxStatusInvalidFallsBackTo503() {
       { label: 'non-numeric', session: 'helpers-5xx-abc', value: 'abc' },
     ];
 
-    // eslint-disable-next-line no-restricted-syntax
     for (const c of cases) {
-      // eslint-disable-next-line no-await-in-loop
       const r = await request(port, {
         path: '/v2/usage',
         headers: {
@@ -743,7 +741,7 @@ async function testCaptureMultipartUpload() {
 //          for typed primitive schemas (regression for AE-629).
 // ---------------------------------------------------------------------------
 async function testValidateRequestsCoercesQueryParams() {
-  const fs = require('fs'); // eslint-disable-line global-require
+  const fs = require('fs');
   const port = PORT_BASE + 13;
   const specFile = path.resolve(__dirname, 'tmp_request_validation_coerce_spec.json');
 
@@ -797,7 +795,7 @@ async function testValidateRequestsCoercesQueryParams() {
 //          a handler's `allowedValues` array hard-codes only strings.
 // ---------------------------------------------------------------------------
 async function testHandlersTolerateCoercedQueryTypes() {
-  const fs = require('fs'); // eslint-disable-line global-require
+  const fs = require('fs');
   const port = PORT_BASE + 14;
   const specFile = path.resolve(__dirname, 'tmp_request_validation_handler_spec.json');
 
@@ -959,10 +957,9 @@ async function main() {
   let failed = 0;
 
   // Tests must run sequentially — each spawns a server on a unique port.
-  // eslint-disable-next-line no-restricted-syntax
   for (const [name, fn] of tests) {
     try {
-      await fn(); // eslint-disable-line no-await-in-loop
+      await fn();
       passed += 1;
     } catch (err) {
       console.error(`FAIL: ${name}`);

@@ -144,9 +144,9 @@ async function testValidResponsePasses() {
 // specific field and error code.
 // ---------------------------------------------------------------------------
 async function testBrokenResponseTriggersValidationError() {
-  const express = require('express'); // eslint-disable-line global-require
-  const OpenApiValidator = require('express-openapi-validator'); // eslint-disable-line global-require
-  const { validationErrorHandler } = require('../response-validator'); // eslint-disable-line global-require
+  const express = require('express');
+  const OpenApiValidator = require('express-openapi-validator');
+  const { validationErrorHandler } = require('../response-validator');
 
   // Minimal inline spec – POST /v2/translate must return { translations: [...] }
   const spec = {
@@ -279,11 +279,11 @@ async function testWithoutEnvVarValidatorNotInstalled() {
 // schema. The request must still succeed because the path is ignored.
 // ---------------------------------------------------------------------------
 async function testIgnoredPathsBypassValidation() {
-  const express = require('express'); // eslint-disable-line global-require
+  const express = require('express');
   const {
     installResponseValidator,
     validationErrorHandler,
-  } = require('../response-validator'); // eslint-disable-line global-require
+  } = require('../response-validator');
 
   const spec = {
     openapi: '3.0.0',
@@ -369,7 +369,7 @@ async function testIgnoredPathsBypassValidation() {
 //         response headers have already been sent.
 // ---------------------------------------------------------------------------
 function testHeadersSentGuard() {
-  const { validationErrorHandler } = require('../response-validator'); // eslint-disable-line global-require
+  const { validationErrorHandler } = require('../response-validator');
 
   // Case A: headers already sent — must forward to next, must not write.
   {
@@ -429,10 +429,9 @@ async function main() {
   let failed = 0;
 
   // Tests must run sequentially — each spawns a server on a unique port.
-  // eslint-disable-next-line no-restricted-syntax
   for (const [name, fn] of tests) {
     try {
-      await fn(); // eslint-disable-line no-await-in-loop
+      await fn();
       passed += 1;
     } catch (err) {
       console.error(`FAIL: ${name}`);

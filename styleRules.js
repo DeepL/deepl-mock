@@ -70,7 +70,6 @@ function getStyleRuleInfo(styleId, authKey, detailed = false) {
 
 function getStyleRuleInfoList(authKey, page, pageSize, detailed) {
   const result = [];
-  // eslint-disable-next-line no-restricted-syntax
   for (const [, styleRule] of styleRules.entries()) {
     if (styleRule.authKey === authKey) {
       result.push(extractStyleRuleInfo(styleRule, detailed));

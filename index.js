@@ -368,7 +368,6 @@ function getParamDictionaries(req, required = true) {
 }
 
 function checkLimit(usage, type, request) {
-  /* eslint-disable no-param-reassign */
   // Note: this function modifies the usage argument, incrementing the count used
   const count = `${type}_count`;
   const limit = `${type}_limit`;
@@ -378,7 +377,6 @@ function checkLimit(usage, type, request) {
 
   usage[count] += request;
   return true;
-  /* eslint-enable no-param-reassign */
 }
 
 async function handleLanguages(req, res) {

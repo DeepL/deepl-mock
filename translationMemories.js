@@ -141,7 +141,6 @@ function getTranslationMemoryInfo(tmId, authKey) {
 
 function getTranslationMemoryInfoList(authKey, page, pageSize) {
   const result = [];
-  // eslint-disable-next-line no-restricted-syntax
   for (const [, tm] of translationMemories.entries()) {
     if (tm.authKey === authKey) {
       result.push(extractTranslationMemoryInfo(tm));

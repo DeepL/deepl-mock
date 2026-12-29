@@ -64,7 +64,7 @@ async function loadSpecText() {
   }
 
   if (specPath) {
-    const fs = require('fs/promises'); // eslint-disable-line global-require
+    const fs = require('fs/promises');
     try {
       return await fs.readFile(specPath, 'utf8');
     } catch (err) {
@@ -74,7 +74,7 @@ async function loadSpecText() {
 
   const url = specUrl || DEFAULT_SPEC_URL;
   try {
-    const response = await fetch(url); // eslint-disable-line no-undef
+    const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status} ${response.statusText}`);
     }
@@ -88,7 +88,7 @@ async function loadSpecText() {
 }
 
 async function loadAndParseSpec() {
-  const yaml = require('js-yaml'); // eslint-disable-line global-require
+  const yaml = require('js-yaml');
   const specText = await loadSpecText();
   try {
     // js-yaml v4's default schema is already safe (no !!js/function etc.),
@@ -131,7 +131,7 @@ async function installResponseValidator(app) {
   }
 
   // Lazy: only load when validation is enabled, keeps deps out of default startup.
-  const OpenApiValidator = require('express-openapi-validator'); // eslint-disable-line global-require
+  const OpenApiValidator = require('express-openapi-validator');
 
   console.log('Loading OpenAPI spec for response validation...');
   const apiSpec = await loadAndParseSpec();
@@ -167,7 +167,7 @@ async function installRequestValidator(app) {
     return;
   }
 
-  const OpenApiValidator = require('express-openapi-validator'); // eslint-disable-line global-require
+  const OpenApiValidator = require('express-openapi-validator');
 
   console.log('Loading OpenAPI spec for request validation...');
   const apiSpec = await loadAndParseSpec();
