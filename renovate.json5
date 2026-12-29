@@ -16,14 +16,43 @@
   },
   packageRules: [
     {
+      description: "The mock server is a test tool shipped as a Docker image and as source: any update, majors included, merges by itself once CI is green",
+      matchUpdateTypes: [
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "digest",
+        "pinDigest",
+        "replacement",
+        "lockFileMaintenance",
+      ],
+      // updates whose datasource gives no release timestamp would otherwise stay pending forever
+      minimumReleaseAgeBehaviour: "timestamp-optional",
+      automerge: true,
+      autoApprove: true,
+      addLabels: ["automerge"],
+    },
+    {
+      description: "Raising the supported Node.js version is a decision for a human",
+      matchDepTypes: ["engines"],
+      automerge: false,
+      autoApprove: false,
+    },
+    {
+      description: "Runtime dependencies must keep working on the oldest Node.js version in engines",
+      matchDepTypes: ["dependencies"],
+      constraintsFiltering: "strict",
+    },
+    {
       description: "One MR for the dev tooling, which the mock server does not ship",
       matchDepTypes: ["devDependencies"],
       matchUpdateTypes: ["minor", "patch", "pin"],
       groupName: "dev dependencies",
     },
     {
-      description: "Lock file maintenance has no release timestamp, so a minimum release age keeps it pending forever",
-      matchUpdateTypes: ["lockFileMaintenance"],
+      description: "Pins and lock file maintenance have no release timestamp, so a minimum release age keeps them pending forever",
+      matchUpdateTypes: ["pin", "lockFileMaintenance"],
       minimumReleaseAge: null,
     },
   ],
