@@ -29,6 +29,7 @@ module.exports = [
       '@stylistic/indent-binary-ops': 'off',
       '@stylistic/max-statements-per-line': 'off',
       '@stylistic/no-extra-parens': 'off',
+      '@stylistic/list-style': 'off',
       // Satisfying these would change thrown errors or test helpers.
       'preserve-caught-error': 'off',
       'no-useless-assignment': 'off',

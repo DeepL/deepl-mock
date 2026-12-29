@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@stylistic/eslint-plugin": "5.10.0",
+    "@stylistic/eslint-plugin": "6.1.1",
     "eslint": "10.17.0",
     "globals": "17.15.1",
     "jest": "30.5.2"
