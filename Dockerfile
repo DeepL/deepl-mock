@@ -1,4 +1,4 @@
-FROM node:18.20.8-alpine
+FROM node:26.15.1-alpine
 WORKDIR /app
 COPY . .
 
